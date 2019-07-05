@@ -3,8 +3,9 @@
 /auth/
 
 認証管理用トークンの発行・リフレッシュ・無効化用のAPI<br>
-実際に行うのは、userテーブルの参照や更新である。<br>
-（user.token と user.token_expire_datetime）
+※このAPIに限り、PUTやDELETEで送信するトークンはHeaderではなくBodyで扱う
+
+使用方法
 
 * ログイン時はPOSTでID/passによるトークン発行
 * ログイン状態が必要なAPIのコール時は、そのトークンをヘッダに付加する
@@ -12,7 +13,7 @@
     * リフレッシュの期限も超えている場合は再度POSTでのログインから
 * ログアウト時など、リフレッシュもせず無効にしたいときはDELETE
 
-## POST
+## POST /auth/
 
 トークンの発行を行う
 
@@ -23,7 +24,7 @@
     * token : トークン（64字）
     * token_expire_date : トークンの有効期限（yyyy-mm-dd hh:mm:ss の形式の文字列）
 
-## PUT
+## PUT /auth/
 
 トークンのリフレッシュを行う
 
@@ -33,7 +34,7 @@
     * token : 再発行されたトークン（64字）
     * token_expire_date : トークンの有効期限（yyyy-mm-dd hh:mm:ss の形式の文字列）
 
-## DELETE
+## DELETE /auth/
 
 トークンの無効化を行う
 
