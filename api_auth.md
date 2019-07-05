@@ -1,8 +1,9 @@
 # API:Auth
 
 /auth/
-認証管理用トークンの発行・リフレッシュ・無効化用のAPI
-実際に行うのは、userテーブルの参照や更新である。
+
+認証管理用トークンの発行・リフレッシュ・無効化用のAPI<br>
+実際に行うのは、userテーブルの参照や更新である。<br>
 （user.token と user.token_expire_datetime）
 
 * ログイン時はPOSTでID/passによるトークン発行
